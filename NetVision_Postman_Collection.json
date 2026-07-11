@@ -1,0 +1,327 @@
+{
+	"info": {
+		"_postman_id": "9a3d42c3-4d7a-4ab2-92e1-9cf8bf2cbb79",
+		"name": "NetVision - Smart Network Device Management System API",
+		"description": "Production-quality API tests for NetVision network device manager",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Device Management",
+			"item": [
+				{
+					"name": "Register Device",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"deviceName\": \"Edge Router 01\",\n    \"deviceType\": \"Router\",\n    \"manufacturer\": \"Cisco\",\n    \"modelNumber\": \"ISR-4331\",\n    \"firmwareVersion\": \"XE-16.9.1\",\n    \"macAddress\": \"00:1A:2B:3C:4D:5E\",\n    \"ipAddress\": \"192.168.1.1\",\n    \"status\": \"ONLINE\",\n    \"location\": \"Main Server Room R1\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/devices",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"devices"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Device by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/devices/{{device_uuid}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"devices",
+								"{{device_uuid}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Devices (Paginated)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/devices?page=0&size=10&sortBy=deviceName&sortDir=asc",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"devices"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								},
+								{
+									"key": "sortBy",
+									"value": "deviceName"
+								},
+								{
+									"key": "sortDir",
+									"value": "asc"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Device",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"deviceName\": \"Edge Router 01 (Updated)\",\n    \"deviceType\": \"Router\",\n    \"manufacturer\": \"Cisco\",\n    \"modelNumber\": \"ISR-4331-V2\",\n    \"firmwareVersion\": \"XE-17.2.1\",\n    \"macAddress\": \"00:1A:2B:3C:4D:5E\",\n    \"ipAddress\": \"192.168.1.254\",\n    \"status\": \"ONLINE\",\n    \"location\": \"Main Server Room R2\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/devices/{{device_uuid}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"devices",
+								"{{device_uuid}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Device",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/devices/{{device_uuid}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"devices",
+								"{{device_uuid}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Firmware Management",
+			"item": [
+				{
+					"name": "Update Firmware Version",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/devices/{{device_uuid}}/firmware?version=XE-18.1.1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"devices",
+								"{{device_uuid}}",
+								"firmware"
+							],
+							"query": [
+								{
+									"key": "version",
+									"value": "XE-18.1.1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Health Monitoring",
+			"item": [
+				{
+					"name": "Update Health Status",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/devices/{{device_uuid}}/status?status=WARNING",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"devices",
+								"{{device_uuid}}",
+								"status"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "WARNING"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Search & Dashboard",
+			"item": [
+				{
+					"name": "Search Devices (by Name)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/devices/search?type=name&value=Router",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"devices",
+								"search"
+							],
+							"query": [
+								{
+									"key": "type",
+									"value": "name"
+								},
+								{
+									"key": "value",
+									"value": "Router"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search Devices (by Status)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/devices/search?type=status&value=ONLINE",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"devices",
+								"search"
+							],
+							"query": [
+								{
+									"key": "type",
+									"value": "status"
+								},
+								{
+									"key": "value",
+									"value": "ONLINE"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Dashboard Statistics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/devices/dashboard",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"devices",
+								"dashboard"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "device_uuid",
+			"value": "replace-with-registered-device-id",
+			"type": "string"
+		}
+	]
+}
