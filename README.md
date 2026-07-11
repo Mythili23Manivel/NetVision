@@ -1,6 +1,6 @@
 # NetVision - Smart Network Device Management System
 
-NetVision is a production-quality enterprise monolithic REST API backend application built with **Java 17** and **Spring Boot 3.3.4**. It is designed to register, manage, monitor, and search network devices inside an enterprise intranet. It follows standard Layered Architecture conventions (Controller, Service, Repository, Entity, DTO, Exception) and is designed to serve as an interview-ready project.
+NetVision is an enterprise-style backend application built using Java 17 and Spring Boot 3.3.4. It provides RESTful APIs to register, manage, monitor, and search network devices within an enterprise network. The project follows a layered architecture (Controller → Service → Repository → Entity) and demonstrates backend development best practices such as DTO mapping, exception handling, validation, and API documentation using Swagger.
 
 ---
 
@@ -16,7 +16,7 @@ NetVision is a production-quality enterprise monolithic REST API backend applica
 
 ## Folder Structure
 ```
-e:\netvision
+netvision
  ├── src
  │    ├── main
  │    │    ├── java
@@ -158,7 +158,15 @@ All REST APIs run on port `8080` by default. Swagger documentation is exposed in
 | **GET** | `/api/v1/devices/dashboard` | Get dashboard statistics | None |
 
 ---
+## Future Enhancements
 
+- Spring Security + JWT Authentication
+- Docker Containerization
+- AWS Deployment
+- Unit Testing using JUnit & Mockito
+- CI/CD using GitHub Actions
+- Monitoring using Spring Boot Actuator
+- 
 ## Running the Project
 
 ### Prerequisites
